@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "contextSchema",
+  "title": "Elicited Context Schema",
+  "description": "Schema for structured context collected during elicitation stage. Ref: SWEBOK V4.0 [R2], BABOK [R3].",
+  "type": "object",
+  "required": [
+    "projectIdentity",
+    "businessProblem",
+    "stakeholders",
+    "scope",
+    "userRoles",
+    "businessRules",
+    "constraints",
+    "risks"
+  ],
+  "properties": {
+    "projectIdentity": {
+      "type": "object",
+      "required": ["name", "domain", "type", "description"],
+      "properties": {
+        "name": { "type": "string" },
+        "domain": { "type": "string" },
+        "type": { "type": "string", "enum": ["new", "enhancement", "migration", "integration"] },
+        "description": { "type": "string" }
+      }
+    },
+    "businessProblem": {
+      "type": "object",
+      "required": ["currentPainPoints", "impactedParties", "businessOpportunity"],
+      "properties": {
+        "currentPainPoints": { "type": "array", "items": { "type": "string" } },
+        "impactedParties": { "type": "array", "items": { "type": "string" } },
+        "businessOpportunity": { "type": "string" }
+      }
+    },
+    "stakeholders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "role", "interest", "influence"],
+        "properties": {
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "interest": { "type": "string" },
+          "influence": { "type": "string", "enum": ["High", "Medium", "Low"] }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": ["inScope", "outOfScope"],
+      "properties": {
+        "inScope": { "type": "array", "items": { "type": "string" } },
+        "outOfScope": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "userRoles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "description", "keyJourneys"],
+        "properties": {
+          "role": { "type": "string" },
+          "description": { "type": "string" },
+          "keyJourneys": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "businessRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "ruleType"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^BR-\\d{3}$" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "ruleType": { "type": "string", "enum": ["Fact", "Constraint", "Action Enabler", "Inference", "Computation"] }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["technical", "business", "regulatory"],
+      "properties": {
+        "technical": { "type": "array", "items": { "type": "string" } },
+        "business": { "type": "array", "items": { "type": "string" } },
+        "regulatory": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "probability", "impact", "mitigation"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^RISK-\\d{3}$" },
+          "description": { "type": "string" },
+          "probability": { "type": "string", "enum": ["High", "Medium", "Low"] },
+          "impact": { "type": "string", "enum": ["High", "Medium", "Low"] },
+          "mitigation": { "type": "string" }
+        }
+      }
+    }
+  }
+}

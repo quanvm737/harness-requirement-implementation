@@ -1,0 +1,15 @@
+{
+  "name": "requirement-tool",
+  "version": "1.0.0",
+  "description": "Harness/Orchestrator for generating BRD, PRD & SAD documents via AI model pipeline. Based on ISO/IEC/IEEE 29148, SWEBOK V4.0, BABOK v3, ISO 42010, and arc42.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "start:stdin": "node index.js --mode stdin",
+    "start:batch": "node index.js --mode batch",
+    "test": "node --test src/**/*.test.js"
+  },
+  "keywords": ["requirements", "brd", "prd", "sad", "harness", "ai", "orchestrator", "ISO-29148", "arc42"],
+  "license": "MIT"
+}

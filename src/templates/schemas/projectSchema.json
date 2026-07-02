@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "projectSchema",
+  "title": "Project Overview Schema",
+  "description": "Schema for project metadata. Ref: SWEBOK V4.0 [R2]",
+  "type": "object",
+  "required": ["name", "domain", "type", "description"],
+  "properties": {
+    "name":        { "type": "string", "minLength": 1, "description": "Project/system name" },
+    "code":        { "type": "string", "description": "Project code (e.g., HESD-ATT-2026)" },
+    "domain":      { "type": "string", "description": "Business domain (e.g., Education, Finance)" },
+    "type":        { "type": "string", "enum": ["new", "enhancement", "migration", "integration"] },
+    "description": { "type": "string", "minLength": 10, "description": "Brief project description" },
+    "startDate":   { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "targetDate":  { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "status":      { "type": "string", "enum": ["Draft", "In Progress", "Approved", "Completed"] },
+    "version":     { "type": "string" }
+  }
+}

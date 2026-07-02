@@ -1,0 +1,102 @@
+{
+  "projectIdentity": {
+    "name": "HESD Attendance System",
+    "domain": "Education / HR",
+    "type": "new",
+    "description": "Hệ thống quản lý điểm danh và chấm công thông minh cho trường học, tích hợp RFID và nhận diện khuôn mặt."
+  },
+  "businessProblem": {
+    "currentPainPoints": [
+      "Điểm danh thủ công bằng giấy tốn thời gian và dễ sai sót.",
+      "Không có dữ liệu thời gian thực cho phụ huynh và nhà trường.",
+      "Tình trạng điểm danh hộ diễn ra phổ biến."
+    ],
+    "impactedParties": [
+      "Học sinh",
+      "Giáo viên chủ nhiệm",
+      "Phụ huynh",
+      "Ban giám hiệu"
+    ],
+    "businessOpportunity": "Số hóa toàn bộ quy trình điểm danh học sinh, giảm 95% thời gian thủ công và cung cấp dữ liệu tức thì cho phụ huynh."
+  },
+  "stakeholders": [
+    {
+      "name": "Hiệu Trưởng",
+      "role": "Project Sponsor",
+      "interest": "Giám sát chuyên cần toàn trường và báo cáo tổng quan",
+      "influence": "High"
+    },
+    {
+      "name": "Phụ Huynh Học Sinh",
+      "role": "End User",
+      "interest": "Nhận thông báo ngay khi học sinh vào/ra trường",
+      "influence": "Medium"
+    }
+  ],
+  "scope": {
+    "inScope": [
+      "Cổng điểm danh tự động nhận diện RFID và Khuôn mặt",
+      "Ứng dụng di động cho phụ huynh nhận thông báo",
+      "Trang web quản trị cho giáo viên và nhà trường",
+      "Báo cáo chuyên cần tự động"
+    ],
+    "outOfScope": [
+      "Hệ thống thanh toán học phí trực tuyến",
+      "Hệ thống quản lý điểm thi"
+    ]
+  },
+  "userRoles": [
+    {
+      "role": "Học sinh",
+      "description": "Thực hiện quẹt thẻ RFID hoặc đứng trước camera nhận diện để điểm danh khi vào/ra.",
+      "keyJourneys": [
+        "Điểm danh đầu giờ sáng",
+        "Điểm danh ra về"
+      ]
+    },
+    {
+      "role": "Phụ huynh",
+      "description": "Theo dõi trạng thái điểm danh của con qua ứng dụng di động.",
+      "keyJourneys": [
+        "Nhận thông báo điểm danh của con",
+        "Xin nghỉ học trực tuyến"
+      ]
+    }
+  ],
+  "businessRules": [
+    {
+      "id": "BR-001",
+      "name": "Quy tắc giờ muộn",
+      "description": "Học sinh check-in sau 07:30 sáng shall được đánh dấu là đi muộn.",
+      "ruleType": "Computation"
+    },
+    {
+      "id": "BR-002",
+      "name": "Quy tắc gửi thông báo",
+      "description": "Hệ thống shall gửi thông báo điểm danh cho phụ huynh trong vòng tối đa 5 phút kể từ lúc học sinh check-in.",
+      "ruleType": "Action Enabler"
+    }
+  ],
+  "constraints": {
+    "technical": [
+      "Hệ thống backend viết bằng Node.js",
+      "Tương thích với đầu đọc RFID chuẩn ISO/IEC 14443"
+    ],
+    "business": [
+      "Hoàn thành triển khai trước kỳ học mới (tháng 9/2026)",
+      "Ngân sách tối đa 500,000,000 VND"
+    ],
+    "regulatory": [
+      "Đảm bảo an toàn thông tin cá nhân học sinh theo Nghị định 13/2023/NĐ-CP"
+    ]
+  },
+  "risks": [
+    {
+      "id": "RISK-001",
+      "description": "Đầu đọc RFID hoạt động không ổn định hoặc mất kết nối mạng tại cổng trường",
+      "probability": "Medium",
+      "impact": "High",
+      "mitigation": "Thiết lập chế độ offline cache lưu trữ lịch sử điểm danh tại cổng trường và đồng bộ ngay khi có mạng."
+    }
+  ]
+}

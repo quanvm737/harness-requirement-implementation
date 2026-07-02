@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "prdSchema",
+  "title": "Product Requirements Document (PRD) Schema",
+  "description": "Schema for validating the structured PRD representation containing 4 sections. Ref: ISO 29148 [R1], Pohl/Rupp [R4], Wiegers [R5].",
+  "type": "object",
+  "required": [
+    "productFeatures",
+    "userStories",
+    "uiuxRequirements",
+    "acceptanceCriteria"
+  ],
+  "properties": {
+    "productFeatures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "description", "priority", "rationale", "source", "verificationMethod"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^FEAT-\\d{3}$" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "priority": { "type": "string", "enum": ["Must", "Should", "Could", "Wont"] },
+          "rationale": { "type": "string" },
+          "source": { "type": "string" },
+          "verificationMethod": { "type": "string", "enum": ["Test", "Inspection", "Analysis", "Demonstration"] },
+          "tracesFrom": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "userStories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "story", "preconditions", "mainFlow", "alternativeFlows", "exceptionFlows", "postconditions", "tracesFrom"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^US-\\d{3}$" },
+          "role": { "type": "string" },
+          "story": { "type": "string" },
+          "preconditions": { "type": "string" },
+          "mainFlow": { "type": "array", "items": { "type": "string" } },
+          "alternativeFlows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["condition", "steps"],
+              "properties": {
+                "condition": { "type": "string" },
+                "steps": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          },
+          "exceptionFlows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["condition", "steps"],
+              "properties": {
+                "condition": { "type": "string" },
+                "steps": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          },
+          "postconditions": { "type": "string" },
+          "tracesFrom": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "uiuxRequirements": {
+      "type": "object",
+      "required": ["personas", "userJourneys", "screenList", "navigationFlow", "accessibility"],
+      "properties": {
+        "personas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "role", "needs", "painPoints"],
+            "properties": {
+              "name": { "type": "string" },
+              "role": { "type": "string" },
+              "needs": { "type": "array", "items": { "type": "string" } },
+              "painPoints": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "userJourneys": { "type": "array", "items": { "type": "string" } },
+        "screenList": { "type": "array", "items": { "type": "string" } },
+        "navigationFlow": { "type": "string" },
+        "accessibility": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "acceptanceCriteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "storyRef", "criteria", "expectedResult"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^AC-\\d{3}$" },
+          "storyRef": { "type": "string", "pattern": "^US-\\d{3}$" },
+          "criteria": { "type": "string" },
+          "expectedResult": { "type": "string" }
+        }
+      }
+    }
+  }
+}

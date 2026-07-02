@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "requirementSchema",
+  "title": "Requirement Item Schema (ISO 29148 Compliant)",
+  "description": "Base schema for all requirement types. Every requirement MUST have these attributes per ISO/IEC/IEEE 29148:2018 [R1]. Quality criteria: Necessary, Implementation-free, Unambiguous, Consistent, Complete, Singular, Feasible, Traceable, Verifiable.",
+  "type": "object",
+  "required": ["id", "title", "description", "type", "priority", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(BR|SR|FR|NFR|TR)-\\d{3}$",
+      "description": "Unique ID: BR=Business, SR=Stakeholder, FR=Functional, NFR=Non-Functional, TR=Transition"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Short descriptive title"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Detailed description using shall/should/may language [R4 Pohl/Rupp]"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["business", "stakeholder", "functional", "non-functional", "transition"],
+      "description": "Requirement classification per BABOK [R3]"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["Must", "Should", "Could", "Wont"],
+      "description": "MoSCoW prioritization (Dai Clegg, 1994, DSDM)"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["Draft", "Proposed", "Approved", "Implemented", "Verified", "Deferred", "Rejected"],
+      "description": "Requirement lifecycle status"
+    },
+    "rationale": {
+      "type": "string",
+      "description": "Why this requirement exists — justification [R1 ISO 29148]"
+    },
+    "source": {
+      "type": "string",
+      "description": "Who/what requested this requirement (stakeholder, document, regulation) [R1]"
+    },
+    "verificationMethod": {
+      "type": "string",
+      "enum": ["Test", "Inspection", "Analysis", "Demonstration"],
+      "description": "How to verify this requirement is met [R1 ISO 29148]"
+    },
+    "tracesTo": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Forward traceability — IDs this req traces TO (post-RS) [R10 Gotel & Finkelstein]"
+    },
+    "tracesFrom": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Backward traceability — IDs this req traces FROM (pre-RS) [R10]"
+    },
+    "version": {
+      "type": "string",
+      "description": "Requirement version for change tracking [R2 SWEBOK]"
+    },
+    "changeHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date":    { "type": "string" },
+          "author":  { "type": "string" },
+          "change":  { "type": "string" }
+        }
+      }
+    }
+  }
+}

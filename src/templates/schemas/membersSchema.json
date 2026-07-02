@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "membersSchema",
+  "title": "Members/Organization Schema",
+  "description": "Schema for project team members with RACI. Ref: BABOK v3 [R3]",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["name", "role", "organization", "raci"],
+    "properties": {
+      "name":              { "type": "string", "minLength": 1 },
+      "role":              { "type": "string", "description": "Role: PM, BA, Dev Lead, QA Lead, UX, etc." },
+      "organization":      { "type": "string", "description": "Department or organization" },
+      "email":             { "type": "string" },
+      "responsibility":    { "type": "string", "description": "Specific responsibility description" },
+      "raci":              { "type": "string", "enum": ["Responsible", "Accountable", "Consulted", "Informed"] },
+      "approvalAuthority": { "type": "boolean", "description": "Has approval/sign-off authority" }
+    }
+  }
+}

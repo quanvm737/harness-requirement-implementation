@@ -1,0 +1,177 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "sadSchema",
+  "title": "Software Architecture Document (SAD) Schema",
+  "description": "Schema for validating the structured SAD representation containing 6 sections. Ref: ISO 42010 [R6], Clements (Views & Beyond) [R7], C4 Model [R8], arc42 [R9].",
+  "type": "object",
+  "required": [
+    "systemOverview",
+    "componentDesign",
+    "dataArchitecture",
+    "integrationApi",
+    "deploymentView",
+    "architectureDecisions"
+  ],
+  "properties": {
+    "systemOverview": {
+      "type": "object",
+      "required": ["vision", "style", "techStack", "c4Context", "c4Containers"],
+      "properties": {
+        "vision": { "type": "string" },
+        "style": { "type": "string" },
+        "techStack": {
+          "type": "object",
+          "required": ["frontend", "backend", "database", "infra"],
+          "properties": {
+            "frontend": { "type": "array", "items": { "type": "string" } },
+            "backend": { "type": "array", "items": { "type": "string" } },
+            "database": { "type": "array", "items": { "type": "string" } },
+            "infra": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "c4Context": {
+          "type": "object",
+          "required": ["description", "externalSystems"],
+          "properties": {
+            "description": { "type": "string" },
+            "externalSystems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "purpose", "type"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "purpose": { "type": "string" },
+                  "type": { "type": "string", "enum": ["Inbound", "Outbound", "Bi-directional"] }
+                }
+              }
+            }
+          }
+        },
+        "c4Containers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "technology", "description", "responsibility"],
+            "properties": {
+              "name": { "type": "string" },
+              "technology": { "type": "string" },
+              "description": { "type": "string" },
+              "responsibility": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "componentDesign": {
+      "type": "object",
+      "required": ["components", "patterns"],
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "containerRef", "responsibility", "tracesFrom"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^COMP-\\d{3}$" },
+              "name": { "type": "string" },
+              "containerRef": { "type": "string" },
+              "responsibility": { "type": "string" },
+              "tracesFrom": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "patterns": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "dataArchitecture": {
+      "type": "object",
+      "required": ["dbType", "entities", "dataFlows", "security"],
+      "properties": {
+        "dbType": { "type": "string" },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "description", "attributes"],
+            "properties": {
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "attributes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["name", "dataType", "constraints"],
+                  "properties": {
+                    "name": { "type": "string" },
+                    "dataType": { "type": "string" },
+                    "constraints": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "dataFlows": { "type": "array", "items": { "type": "string" } },
+        "security": { "type": "string" }
+      }
+    },
+    "integrationApi": {
+      "type": "object",
+      "required": ["protocol", "endpoints", "auth"],
+      "properties": {
+        "protocol": { "type": "string" },
+        "endpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "method", "path", "description", "componentRef"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^API-\\d{3}$" },
+              "method": { "type": "string", "enum": ["GET", "POST", "PUT", "DELETE", "PATCH", "SUBSCRIBE"] },
+              "path": { "type": "string" },
+              "description": { "type": "string" },
+              "componentRef": { "type": "string", "pattern": "^COMP-\\d{3}$" }
+            }
+          }
+        },
+        "auth": { "type": "string" }
+      }
+    },
+    "deploymentView": {
+      "type": "object",
+      "required": ["model", "environments", "backupRecovery"],
+      "properties": {
+        "model": { "type": "string" },
+        "environments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "infraDescription", "containersDeployed"],
+            "properties": {
+              "name": { "type": "string" },
+              "infraDescription": { "type": "string" },
+              "containersDeployed": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "backupRecovery": { "type": "string" }
+      }
+    },
+    "architectureDecisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "status", "context", "decision", "consequences"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^ADR-\\d{3}$" },
+          "title": { "type": "string" },
+          "status": { "type": "string", "enum": ["Proposed", "Accepted", "Rejected", "Deprecated", "Superseded"] },
+          "context": { "type": "string" },
+          "decision": { "type": "string" },
+          "consequences": { "type": "string" }
+        }
+      }
+    }
+  }
+}
