@@ -15,16 +15,25 @@ import { sadGenerationHandler } from './src/stages/sadGeneration.js';
 import { qualityCheckHandler } from './src/stages/qualityCheck.js';
 import { traceabilityValidationHandler } from './src/stages/traceabilityValidation.js';
 
+import { createGeminiAdapter } from './src/adapters/geminiAdapter.js';
+import path from 'path';
+
 function parseArgs() {
   const args = process.argv.slice(2);
   const options = {
-    projectName: 'MyProject',
-    mode: 'stdin', // default mode for agent-to-agent communication
+    projectName: '',
+    mode: 'stdin', // default mode
     outputDir: './output',
     language: 'vi',
     only: null,
     contextFile: null
   };
+
+  // Check for positional argument (e.g., npx vm path/to/project.md)
+  if (args[0] && !args[0].startsWith('--')) {
+    options.contextFile = args[0];
+    options.mode = 'batch'; // switch to batch mode automatically
+  }
 
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
@@ -38,9 +47,24 @@ function parseArgs() {
       options.language = args[++i];
     } else if (arg === '--context' && args[i + 1]) {
       options.contextFile = args[++i];
+      if (options.mode === 'stdin') options.mode = 'batch'; // auto batch if context provided
     } else if (arg === '--only' && args[i + 1]) {
       options.only = args[++i].split(',');
     }
+  }
+
+  // Derive project name from context file if not specified
+  if (!options.projectName && options.contextFile) {
+    const base = path.basename(options.contextFile, path.extname(options.contextFile));
+    // Capitalize first letter of words
+    options.projectName = base
+      .split(/[-_]/)
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+      .join('');
+  }
+
+  if (!options.projectName) {
+    options.projectName = 'MyProject';
   }
 
   return options;
@@ -49,8 +73,17 @@ function parseArgs() {
 async function main() {
   const options = parseArgs();
 
-  // Primary Stdin Adapter for agent control
-  const adapter = createStdinAdapter();
+  // Load Adapter based on config
+  let adapter;
+  if (process.env.GEMINI_API_KEY) {
+    adapter = createGeminiAdapter();
+  } else {
+    adapter = createStdinAdapter();
+    if (options.mode === 'batch') {
+      console.warn('\x1b[33m%s\x1b[0m', 'Warning: GEMINI_API_KEY not set. Falling back to stdin mode to receive LLM inputs.');
+      options.mode = 'stdin';
+    }
+  }
 
   const controller = createPipelineController({
     projectName: options.projectName,
@@ -60,7 +93,7 @@ async function main() {
     contextFile: options.contextFile,
     adapter: adapter,
     loggerOptions: {
-      silent: options.mode === 'stdin' // silence console logging in stdin/stdout protocol
+      silent: options.mode === 'stdin'
     }
   });
 
