@@ -20,6 +20,43 @@ export async function requirementsElicitationHandler(stateManager, stageRunner, 
     return { success: true, files: [] };
   }
 
+  // Handle Markdown description file parsing
+  if (options.contextFile && options.contextFile.endsWith('.md')) {
+    const mdContent = await fs.readFile(options.contextFile, 'utf-8');
+    const promptPath = new URL('../prompts/system/contextExtractor.md', import.meta.url);
+    const systemPromptTemplate = await fs.readFile(promptPath, 'utf-8');
+
+    const res = await stageRunner.execute({
+      name: 'context-extraction',
+      displayName: 'Context Extraction from Markdown',
+      stateKey: 'context',
+      outputType: 'json',
+      outputSchema: contextSchema,
+      buildSystemPrompt: () => systemPromptTemplate,
+      buildUserPrompt: () => `Here is the raw project description:\n\n${mdContent}\n\nExtract and return the structured JSON context matching the schema.`
+    }, stateManager, adapter);
+
+    if (!res.success) {
+      throw new Error(`Failed to extract context from markdown: ${res.error}`);
+    }
+
+    const extractedContext = res.data;
+    if (extractedContext.projectIdentity) {
+      await stateManager.set('projectOverview', {
+        name: extractedContext.projectIdentity.name,
+        domain: extractedContext.projectIdentity.domain,
+        type: extractedContext.projectIdentity.type,
+        description: extractedContext.projectIdentity.description,
+        startDate: new Date().toISOString().split('T')[0],
+        targetDate: new Date(Date.now() + 90 * 24 * 3600 * 1000).toISOString().split('T')[0],
+        status: 'Draft',
+        version: '1.0.0'
+      });
+    }
+
+    return { success: true, files: [] };
+  }
+
   // Stdin/agent-to-agent protocol
   if (options.mode === 'stdin' || adapter.getModelInfo().name === 'external') {
     adapter.send({

@@ -47,7 +47,7 @@ class PipelineController {
       await fs.mkdir(this.#options.outputDir, { recursive: true });
       await this.#stateManager.set('meta.projectName', this.#options.projectName);
 
-      if (this.#options.contextFile) {
+      if (this.#options.contextFile && this.#options.contextFile.endsWith('.json')) {
         this.#logger.info(`Loading context from: ${this.#options.contextFile}`);
         const ctx = JSON.parse(await fs.readFile(this.#options.contextFile, 'utf-8'));
         this.#stateManager.loadFromObject(ctx);
@@ -105,9 +105,13 @@ class PipelineController {
     let stages = [...all];
 
     if (this.#options.contextFile) {
-      stages = stages.filter(s => s !== 'requirements-elicitation');
-      if (this.#stateManager.has('projectOverview'))
-        stages = stages.filter(s => s !== 'project-setup');
+      if (this.#options.contextFile.endsWith('.json')) {
+        stages = stages.filter(s => s !== 'requirements-elicitation');
+        // Also skip project-setup if context has project info
+        if (this.#stateManager.has('projectOverview')) {
+          stages = stages.filter(s => s !== 'project-setup');
+        }
+      }
     }
 
     if (this.#options.only?.length > 0) {
